@@ -22,8 +22,11 @@ This repository provides an example workflow for creating semantic maps from the
 
 ### 1. Download the KITTI Dataset
 
-Download the KITTI odometry dataset and semantic labels from the [KITTI website](http://www.cvlibs.net/datasets/kitti/).  
-Set the `basedir_odometry` variable in the scripts to the path where you extracted the dataset.
+Download the KITTI odometry dataset and semantic labels from the [KITTI website](http://www.cvlibs.net/datasets/kitti/).
+
+**Semantic KITTI** is an extension of the KITTI dataset that provides point-wise semantic labels for each LiDAR scan. You need to download both the raw odometry data and the corresponding semantic labels from the [SemanticKITTI website](http://www.semantic-kitti.org/dataset.html#download).
+
+Set the `basedir_odometry` variable in the scripts to the path where you extracted the dataset and labels. Ensure the folder structure matches the requirements of [pykitti](https://github.com/utiasSTARS/pykitti) and [SemanticKITTI](http://www.semantic-kitti.org/).
 
 ### 2. Install Dependencies
 
@@ -74,6 +77,7 @@ Results and evaluation metrics will be saved in the `results_semanitc/` folder.
 - matplotlib
 - pandas
 - [KISS-ICP](https://github.com/PRBonn/kiss-icp)
+- [SemanticKITTI API & Tools](https://github.com/PRBonn/semantic-kitti-api)
 
 ---
 
@@ -82,6 +86,7 @@ Results and evaluation metrics will be saved in the `results_semanitc/` folder.
 - Make sure the folder structure of the KITTI dataset matches the expected format (see [pykitti documentation](https://github.com/utiasSTARS/pykitti)).
 - The scripts assume Linux-style paths; adjust them if you are on Windows.
 - For large sequences, generating and processing maps may require significant memory and disk space.
+- The Semantic KITTI labels must be downloaded and placed in the correct folder structure (see [SemanticKITTI instructions](http://www.semantic-kitti.org/dataset.html#download)).
 
 ---
 
@@ -94,6 +99,8 @@ This project is for research and educational purposes. Please respect the licens
 ## Acknowledgements
 
 - [KITTI Vision Benchmark Suite](http://www.cvlibs.net/datasets/kitti/)
+- [SemanticKITTI](http://www.semantic-kitti.org/)
 - [KISS-ICP](https://github.com/PRBonn/kiss-icp)
 - [pykitti](https://github.com/utiasSTARS/pykitti)
+- [SemanticKITTI API & Tools](https://github.com/PRBonn/semantic-kitti-api)
 
