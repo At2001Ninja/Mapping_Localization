@@ -62,6 +62,29 @@ Additional classes include vehicles, sidewalk, parking, fence, terrain, trunk, p
 
 For every LiDAR frame:
 
-```text
+```
 Vegetation Percentage =
-(Vegetation Points / Total Points) × 100
+(Vegetation Points / Total Points) × 100 
+```
+This produces a vegetation percentage for every individual frame.
+
+### 4. Urban / Rural Environment Classification
+
+A preliminary threshold of 40% vegetation is used:
+
+```
+Vegetation < 40%  → Urban
+Vegetation ≥ 40% → Rural
+```
+
+The threshold is currently treated as a preliminary classification criterion and can be adjusted based on further analysis.
+
+### 5. Sequence-Level Classification
+
+After classifying individual frames, the number of Urban and Rural frames is compared for each complete sequence.
+
+The environment with the higher number of frames becomes the overall classification of the sequence.
+
+> This provides a majority-based sequence-level classification instead of judging the environment from a single frame.
+
+
