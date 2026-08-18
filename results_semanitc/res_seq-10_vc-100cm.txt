@@ -1,0 +1,14 @@
+Settings and Kitti error evaluation
+-------------------------------------------- 
+
+ Kitti error evaluation
+
+kiss_icp.metric.absolute_trajectory_error: (0.0048731910064816475, 0.07974231988191605)
+kiss_icp.metric.sequence_error: (0.28557708859443665, 0.001562084536999464)
+
+Settings
+
+kiss_icp.config.config.DataConfig(): max_range=100.0 min_range=0.0 deskew=True
+kiss_icp.config.config.RegistrationConfig(): max_num_iterations=1000 convergence_criterion=1e-06 max_num_threads=8
+kiss_icp.config.config.MappingConfig(): voxel_size=1.0 max_points_per_voxel=20
+kiss_icp.config.config.AdaptiveThresholdConfig(): fixed_threshold=None initial_threshold=2.0 min_motion_th=0.1

@@ -18,7 +18,7 @@ def initialize_visualization(map_pcd):
     vis.create_window()
     
     
-    map_pcd.paint_uniform_color([0.5, 0.5, 0.5])  
+    #map_pcd.paint_uniform_color([0.5, 0.5, 0.5])  
     laser_scan_pcd = o3d.geometry.PointCloud()
     pose_pcd = o3d.geometry.PointCloud()
 
@@ -120,7 +120,7 @@ def calc_path(seq,vc_key):
         # get the laser scan point cloud for the current frame
         pcd_frame=data_odom.get_velo(ii)[:,0:3]
         # preprocess the point cloud frame (similar to kiss-icp slam approach. The map update steps are skipped)
-        pcd_frame=kicp.preprocess(pcd_frame)
+        pcd_frame = pcd_frame
         keypoints, frame_downsample = kicp.voxelize(pcd_frame)
         sigma = kicp.adaptive_threshold.get_threshold()
         # get the new estiamted pose
@@ -172,11 +172,11 @@ def calc_path(seq,vc_key):
 
 
 # main function to run the path calculation for the specified sequences and voxel sizes (existing maps)
-list_of_seqenzes=["01"]#["03","04","07","06","10","01"]
+list_of_seqenzes=["10"]#["03","04","07","06","10","01"]
 list_of_vc={75:"vc-75cm",50:"vc-50cm",37.5:"vc-37.5cm",25:"vc-25cm",12.5:"vc-12.5cm",10:"vc-10cm",7.5:"vc-7.5cm",5:"vc-5cm",100:"vc-100cm",4:"vc-4cm",3:"vc-3cm"}
 list_of_vc={100:"vc-100cm"}
 
-basedir_odometry="/home/<user>/Kitti/dataset" #needs to be set to the base directory of the Kitti dataset
+basedir_odometry="/home/hs-coburg.de/nir6645s/dataset/dataset" #needs to be set to the base directory of the Kitti dataset
 results_folder="./results_semanitc/" # folder to store the results
 for seq in list_of_seqenzes:
     for vc_key in  list_of_vc:

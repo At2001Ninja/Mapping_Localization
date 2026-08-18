@@ -52,9 +52,9 @@ def filter_points(points,range,z):
 
 
 # base directory for the odometry data
-basedir_odometry="/home/<user>/Kitti/dataset" #needs to be changed to your path
+basedir_odometry="/home/hs-coburg.de/nir6645s/dataset/dataset" #needs to be changed to your path
 # sequence to process
-secquence ="05"
+secquence ="10"
 
 #create the pykitti object for odometry data
 data_odom = pk.odometry(basedir_odometry,secquence)
@@ -87,13 +87,13 @@ for index in range(N):
     pcd_numpy,filter_idx=filter_points(pcd_numpy,3,-2)
 
     #filter the labels based on the filter index for range and z-coordinate
-    # labels=labels[filter_idx]
-    # colors=semData.get_colors(labels)
+    labels=labels[filter_idx]
+    colors=semData.get_colors(labels)
 
     # create the point cloud data object and transform it to the new pose
     pcd_data.points=(o3d.utility.Vector3dVector(pcd_numpy))
     # add the colors to the point cloud data object based on the semantic labels
-   # pcd_data.colors=(o3d.utility.Vector3dVector(colors))
+    pcd_data.colors=(o3d.utility.Vector3dVector(colors))
 
    # transform the point cloud data to the new pose
     pcd_data=pcd_data.transform(newpose)
@@ -104,7 +104,7 @@ for index in range(N):
 
 
 # downsample the point cloud data and write it to a file
-#write_pcd(target,secquence,None)
+write_pcd(target,secquence,100)
 
 # write_pcd(target,secquence,37.5)
 # write_pcd(target,secquence,50)
@@ -128,7 +128,7 @@ for index in range(N):
 
 
 #visualization of the point cloud data
-# coordinate_frame=o3d.geometry.TriangleMesh.create_coordinate_frame(5)
+coordinate_frame=o3d.geometry.TriangleMesh.create_coordinate_frame(5)
 
-# o3d.visualization.draw_geometries([pcd_downsampled,coordinate_frame, pcd_data])
-#print("...finish")
+o3d.visualization.draw_geometries([coordinate_frame, pcd_data])
+print("...finish")
