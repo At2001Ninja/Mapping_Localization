@@ -54,7 +54,7 @@ def filter_points(points,range,z):
 # base directory for the odometry data
 basedir_odometry="/home/hs-coburg.de/nir6645s/dataset/dataset" #needs to be changed to your path
 # sequence to process
-secquence ="10"
+secquence ="04"
 
 #create the pykitti object for odometry data
 data_odom = pk.odometry(basedir_odometry,secquence)
@@ -99,12 +99,14 @@ for index in range(N):
     pcd_data=pcd_data.transform(newpose)
 
     # append the point cloud data to the target point cloud object
+    pcd_data = pcd_data.voxel_down_sample(voxel_size=0.5)
     target+=pcd_data
     print(f"  {round((index+1)/N*100,1)}%    -    {index+1} / {N} ", end="\r")
 
 
 # downsample the point cloud data and write it to a file
-write_pcd(target,secquence,100)
+os.makedirs(os.path.join(PFAD, map_folder), exist_ok=True)
+write_pcd(target,secquence,50)
 
 # write_pcd(target,secquence,37.5)
 # write_pcd(target,secquence,50)
@@ -130,5 +132,5 @@ write_pcd(target,secquence,100)
 #visualization of the point cloud data
 coordinate_frame=o3d.geometry.TriangleMesh.create_coordinate_frame(5)
 
-o3d.visualization.draw_geometries([coordinate_frame, pcd_data])
+o3d.visualization.draw_geometries([coordinate_frame, target])
 print("...finish")

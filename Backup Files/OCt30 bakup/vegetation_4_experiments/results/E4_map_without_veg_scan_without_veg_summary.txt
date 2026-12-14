@@ -1,0 +1,9 @@
+Experiment: E4_map_without_veg_scan_without_veg
+Map: /home/hs-coburg.de/nir6645s/Mapping_Localization_Example/semantic_map_suppressed/pcd_semanitc_map_sequence-01_suppressed_vc-100cm.pcd
+Input scans: vegetation class 70 removed
+ATE: (0.7857497930526733, 380.4971618652344)
+RTE: (47.46418762207031, 0.054800160229206085)
+Frames: 1101
+Mean unaligned position error (m): 334.76233483982764
+Max unaligned position error (m): 1153.589145438889
+Mean vegetation points removed per frame: 24909.86285195277

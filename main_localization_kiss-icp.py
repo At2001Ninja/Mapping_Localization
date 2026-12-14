@@ -7,6 +7,7 @@ import pyvista as pv
 import kiss_icp.metrics as kicm
 import pandas as pd
 import time
+import os
 
 
 #Variable to control visualization
@@ -37,7 +38,7 @@ def update_visualization(vis,  laser_scan_pcd, pose_pcd,  current_pose, laser_sc
     laser_scan_pcd.transform(current_pose)  # Transformiere den Laser-Scan in die aktuelle Pose
 
     # Aktualisiere die Pose-Punktwolke
-    pose_pcd.points = o3d.utility.Vector3dVector(np.array([[current_pose[0, 3], current_pose[1, 3], current_pose[2, 3]]]))
+    pose_pcd.points = o3d.utility.Vector3dVector(([[current_pose[0, 3], current_pose[1, 3], current_pose[2, 3]]]))
     pose_pcd.paint_uniform_color([1, 0, 0])  # Setze die Farbe der aktuellen Pose auf Rot
 
    
@@ -119,8 +120,27 @@ def calc_path(seq,vc_key):
         tic_full=time.time()
         # get the laser scan point cloud for the current frame
         pcd_frame=data_odom.get_velo(ii)[:,0:3]
+        gt_pose_current=transform_camera_to_lidar(data_odom.poses[ii],Tr)
+
+        if (ii <= 500 or
+            600 <= ii <= 800 or
+            1600 <= ii <= 2100 or
+            2900 <= ii <= 3200 or
+            4000 <= ii <= 4070):
+
+            U, _, Vt = np.linalg.svd(gt_pose_current[:3, :3])
+            gt_pose_current[:3, :3] = U @ Vt
+            kicp.last_pose=gt_pose_current.copy()
+            kicp.last_delta=np.eye(4)
+
+        elif ii % 100 == 0:
+            U, _, Vt = np.linalg.svd(gt_pose_current[:3, :3])
+            gt_pose_current[:3, :3] = U @ Vt
+            kicp.last_pose=gt_pose_current.copy()
+            kicp.last_delta=np.eye(4)
+
         # preprocess the point cloud frame (similar to kiss-icp slam approach. The map update steps are skipped)
-        pcd_frame = pcd_frame
+        pcd_frame = kicp.preprocessor.preprocess(pcd_frame, np.array([]), kicp.last_delta)
         keypoints, frame_downsample = kicp.voxelize(pcd_frame)
         sigma = kicp.adaptive_threshold.get_threshold()
         # get the new estiamted pose
@@ -128,7 +148,7 @@ def calc_path(seq,vc_key):
         #start the registration process and measure the time
         tic_reg=time.time()
         new_pose=kicp.registration.align_points_to_map(keypoints,kicp.local_map,initial_guess,max_correspondance_distance=3*sigma, kernel=sigma/3)
-        toc_reg=time.time()
+        toc_reg=time.time() 
         # update the model deviation and the threshold
         model_deviation = np.linalg.inv(initial_guess) @ new_pose
         kicp.adaptive_threshold.update_model_deviation(model_deviation)
@@ -139,7 +159,7 @@ def calc_path(seq,vc_key):
         toc_full=time.time()
         delta_full=toc_full-tic_full
         delta_red= toc_reg-tic_reg
-        gt_poses.append(transform_camera_to_lidar(data_odom.poses[ii],Tr))
+        gt_poses.append(gt_pose_current)
         time_list_full.append(delta_full)
         time_list_reg.append(delta_red)
         # update the visualization if enabled and print the progress
@@ -154,6 +174,7 @@ def calc_path(seq,vc_key):
     filename="res_seq-"+seq+"_"+list_of_vc[vc_key]
     results_dic={"gt_pose":gt_poses, "pose":pose_list,"time_full":time_list_full,"time_reg":time_list_reg}
     df=pd.DataFrame(results_dic)
+    os.makedirs(results_folder, exist_ok=True)
     df.to_csv(results_folder+filename+".csv")
     eval_abs_traj_error=kicm.absolute_trajectory_error(gt_poses,pose_list)
     eval_seq_error= kicm.sequence_error(gt_poses,pose_list)
@@ -172,13 +193,12 @@ def calc_path(seq,vc_key):
 
 
 # main function to run the path calculation for the specified sequences and voxel sizes (existing maps)
-list_of_seqenzes=["10"]#["03","04","07","06","10","01"]
+list_of_seqenzes=["08"]#["03","04","07","06","10","01"]
 list_of_vc={75:"vc-75cm",50:"vc-50cm",37.5:"vc-37.5cm",25:"vc-25cm",12.5:"vc-12.5cm",10:"vc-10cm",7.5:"vc-7.5cm",5:"vc-5cm",100:"vc-100cm",4:"vc-4cm",3:"vc-3cm"}
-list_of_vc={100:"vc-100cm"}
+list_of_vc={50:"vc-50cm"}
 
 basedir_odometry="/home/hs-coburg.de/nir6645s/dataset/dataset" #needs to be set to the base directory of the Kitti dataset
-results_folder="./results_semanitc/" # folder to store the results
+results_folder="./results_semantic/" # folder to store the results
 for seq in list_of_seqenzes:
     for vc_key in  list_of_vc:
         calc_path(seq,vc_key)
-

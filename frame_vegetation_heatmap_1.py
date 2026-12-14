@@ -2,8 +2,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-POSE_FILE = "/home/hs-coburg.de/nir6645s/dataset/dataset/poses/02.txt"
-LABEL_DIR = "/home/hs-coburg.de/nir6645s/dataset/dataset/sequences/02/labels"
+POSE_FILE = "/home/hs-coburg.de/nir6645s/dataset/dataset/poses/03.txt"
+LABEL_DIR = "/home/hs-coburg.de/nir6645s/dataset/dataset/sequences/03/labels"
 VEGETATION_LABEL = 70
 
 veg_percent = []
@@ -19,7 +19,7 @@ for i in range(len(poses)):
     pose = poses[i].reshape(3, 4)
 
     frame_x.append(pose[0, 3])
-    frame_y.append(pose[1, 3])
+    frame_y.append(pose[2, 3])
 
     label_file = f"{LABEL_DIR}/{i:06d}.label"
 
@@ -56,8 +56,8 @@ sc = plt.scatter(
 
 plt.colorbar(sc, label="Vegetation Percentage (%)")
 plt.xlabel("X (m)")
-plt.ylabel("Y (m)")
-plt.title("Vegetation Heatmap - Sequence 02")
+plt.ylabel("Z (m)")
+plt.title("Vegetation Heatmap - Sequence 03")
 plt.axis("equal")
 plt.tight_layout()
 plt.show()
