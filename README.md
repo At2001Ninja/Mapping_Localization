@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Semantic Mapping & Localization Example (KITTI Dataset)
 
 This repository provides an example workflow for creating semantic maps from the KITTI dataset and performing localization using KISS-ICP. The workflow includes:
